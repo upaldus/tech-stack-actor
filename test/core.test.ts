@@ -340,3 +340,13 @@ test('process: body that times out mid-stream is still analysed', async () => {
     assert.equal(out.status, 'ok');
     assert.ok(names(env.charged[0]!).includes('WordPress'));
 });
+
+test('Next.js is found from HTML alone (no x-powered-by)', () => {
+    for (const html of [
+        '<script src="/_next/static/chunks/main-abc.js"></script>',
+        '<script>self.__next_f.push([1,"x"])</script>',
+        '<script id="__NEXT_DATA__" type="application/json">{}</script>',
+    ]) {
+        assert.ok(names(detect(db, sig(html))).includes('Next.js'), html);
+    }
+});

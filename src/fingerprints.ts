@@ -257,6 +257,13 @@ export function slugify(name: string): string {
  */
 const OVERRIDES: Record<string, (t: Record<string, unknown>) => void> = {
     // `apple-domain-verification=` (Apple Pay, Sign in with Apple) also matched; iCloud custom domains use `apple-domain=`.
+    // Upstream relies on JS globals (needs a browser) or the optional x-powered-by header.
+    // These HTML signals are present on every Next.js page (Pages Router and App Router).
+    'Next.js': (t) => {
+        t.scriptSrc = [...((t.scriptSrc as string[] | undefined) ?? []), '/_next/static/'];
+        t.scripts = [...((t.scripts as string[] | undefined) ?? []), 'self\\.__next_f\\.push'];
+        if (!t.dom) t.dom = ['script#__NEXT_DATA__'];
+    },
     'Apple iCloud Mail': (t) => {
         const dns = t.dns as Record<string, string[]> | undefined;
         if (dns?.TXT) dns.TXT = dns.TXT.map((p) => (p === 'apple-domain' ? '^apple-domain=' : p));

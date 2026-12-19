@@ -100,7 +100,7 @@ test('time budget marks partial', () => {
     assert.equal(r.partial, true);
 });
 
-test('real pages (recorded 2026-12-19)', () => {
+test('real pages (recorded 2026-12-19, page text and inline scripts trimmed)', () => {
     assert.ok(['Next.js', 'Vercel', 'Cloudflare', 'React'].every((n) => names(detect(db, fixture('nodejs_org'))).includes(n)));
     assert.ok(['gunicorn', 'Python'].every((n) => names(detect(db, fixture('pypi_org'))).includes(n)));
     assert.ok(['SvelteKit', 'Svelte'].every((n) => names(detect(db, fixture('crates_io'))).includes(n)));

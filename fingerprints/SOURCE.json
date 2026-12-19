@@ -1,0 +1,8 @@
+{
+  "source": "https://github.com/enthec/webappanalyzer",
+  "commit": "b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611",
+  "committedAt": "2026-12-18T09:13:09+01:00",
+  "license": "GPL-3.0",
+  "technologies": 7731,
+  "note": "Icons removed. Data merged from src/technologies/*.json."
+}

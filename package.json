@@ -1,0 +1,24 @@
+{
+  "name": "tech-stack-actor",
+  "version": "1.0.0",
+  "description": "Website technology stack detector and change monitor (Apify Actor)",
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "node dist/main.js",
+    "start:dev": "tsx src/main.ts",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc -p . --noEmit"
+  },
+  "license": "GPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "apify": "^4.0.0",
+    "cheerio": "^1.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}

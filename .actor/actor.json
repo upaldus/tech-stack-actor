@@ -1,0 +1,34 @@
+{
+    "actorSpecification": 1,
+    "name": "tech-stack-actor",
+    "title": "Website Tech Stack Detector & Change Monitor (7,000+ technologies)",
+    "description": "Find out what any website is built with: CMS, ecommerce, analytics, frameworks, CDN, hosting and email provider, from 7,000+ open fingerprints, with evidence for every match. Monitor mode reports technologies added or removed since the last run. Failed sites are free.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "dockerfile": "./Dockerfile",
+    "minMemoryMbytes": 512,
+    "maxMemoryMbytes": 4096,
+    "defaultMemoryMbytes": 1024,
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "views": {
+                "overview": {
+                    "title": "Websites",
+                    "transformation": {
+                        "fields": ["input", "status", "changeType", "added", "removed", "technologyCount", "emailProvider", "categoriesSummary", "finalUrl"]
+                    },
+                    "display": {
+                        "component": "table",
+                        "properties": {
+                            "finalUrl": { "label": "URL", "format": "link" },
+                            "technologyCount": { "label": "Technologies", "format": "number" }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "output": "./output_schema.json"
+}

@@ -1,0 +1,97 @@
+{
+    "title": "Website tech stack detector input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "urls": {
+            "title": "Websites",
+            "type": "array",
+            "description": "Domains or URLs, one per line (for example stripe.com or https://www.notion.so). The homepage is checked unless 'Check the exact URL' is on.",
+            "editor": "stringList",
+            "prefill": [
+                "nodejs.org",
+                "pypi.org",
+                "crates.io"
+            ]
+        },
+        "mode": {
+            "title": "Mode",
+            "type": "string",
+            "description": "'all' returns the full tech stack of every site. 'diff' (monitor) also compares with the previous run of the same watchlist and lists technologies added or removed.",
+            "editor": "select",
+            "enum": [
+                "all",
+                "diff"
+            ],
+            "enumTitles": [
+                "Full tech stack",
+                "Monitor changes since last run"
+            ],
+            "default": "all"
+        },
+        "watchlistName": {
+            "title": "Watchlist name (monitor mode)",
+            "type": "string",
+            "description": "Keeps separate history per name, so you can monitor several lists. Letters, digits and hyphens.",
+            "editor": "textfield",
+            "default": "default"
+        },
+        "diffFirstRun": {
+            "title": "First monitor run",
+            "type": "string",
+            "description": "On the first run of a watchlist, return every site as 'new', or only save the baseline (sites are still charged as analysed).",
+            "editor": "select",
+            "enum": [
+                "emitAll",
+                "baselineOnly"
+            ],
+            "enumTitles": [
+                "Return all sites",
+                "Only save the baseline"
+            ],
+            "default": "emitAll"
+        },
+        "onlyChanged": {
+            "title": "Only return changed sites (monitor mode)",
+            "type": "boolean",
+            "description": "Leave out sites whose tech stack did not change. They are still charged as analysed.",
+            "default": false
+        },
+        "categories": {
+            "title": "Only these categories",
+            "type": "array",
+            "description": "Return only technologies in these categories (for example CMS, Ecommerce, Analytics). Empty = all categories.",
+            "editor": "stringList",
+            "default": []
+        },
+        "minConfidence": {
+            "title": "Minimum confidence",
+            "type": "integer",
+            "description": "Leave out matches below this confidence (0-100). Some fingerprints are weak signals with confidence below 100.",
+            "minimum": 0,
+            "maximum": 100,
+            "default": 50
+        },
+        "includeEvidence": {
+            "title": "Include evidence",
+            "type": "boolean",
+            "description": "For every technology, show which header, script, meta tag, DOM element or DNS record matched.",
+            "default": true
+        },
+        "includeDns": {
+            "title": "Check DNS",
+            "type": "boolean",
+            "description": "Look up MX, TXT, NS and SOA records to detect the email provider, DNS host and verification records (Google, Microsoft, Atlassian and others).",
+            "default": true
+        },
+        "checkGivenPath": {
+            "title": "Check the exact URL",
+            "type": "boolean",
+            "description": "Check the page you entered instead of the homepage.",
+            "default": false
+        }
+    },
+    "required": [
+        "urls"
+    ]
+}

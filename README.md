@@ -74,4 +74,4 @@ One row per website:
 
 ## Fingerprints and license
 
-The fingerprints come from the open-source [enthec/webappanalyzer](https://github.com/enthec/webappanalyzer) project (GPL-3.0) and are updated regularly. This Actor is free software under the **GPL-3.0** as well. Source code: https://github.com/upaldus/tech-stack-actor Technology names are trademarks of their owners; this Actor is not affiliated with Wappalyzer or any listed vendor.
+The fingerprints come from the open-source [enthec/webappanalyzer](https://github.com/enthec/webappanalyzer) project (GPL-3.0) and are updated regularly. This Actor is free software under the **GPL-3.0** as well. Source code: https://github.com/upaldus/tech-stack-actor. Technology names are trademarks of their owners; this Actor is not affiliated with Wappalyzer or any listed vendor.

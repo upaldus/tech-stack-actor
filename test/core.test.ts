@@ -312,3 +312,31 @@ test('prefilter does not change results on recorded pages', () => {
         assert.deepEqual(fast, slow, f);
     }
 });
+
+test('Apple Pay verification TXT is not iCloud Mail; email provider only from MX', () => {
+    const r = detect(db, sig('<p>x</p>', {}, [], { TXT: ['apple-domain-verification=abc'], MX: [] }));
+    assert.ok(!names(r).includes('Apple iCloud Mail'));
+    const r2 = detect(db, sig('<p>x</p>', {}, [], { TXT: ['apple-domain=abc'] }));
+    assert.ok(names(r2).includes('Apple iCloud Mail'));
+    assert.equal(summarize(r2.technologies, []).emailProvider, null);
+});
+
+test('process: body that times out mid-stream is still analysed', async () => {
+    clearRobotsCache();
+    const slowFetch = (async (input: string | URL) => {
+        const url = String(input);
+        if (url.endsWith('/robots.txt')) return new Response('', { status: 404 });
+        const stream = new ReadableStream<Uint8Array>({
+            start(c) {
+                c.enqueue(new TextEncoder().encode(WP));
+                setTimeout(() => c.error(new DOMException('The operation was aborted due to timeout', 'TimeoutError')), 10);
+            },
+        });
+        return new Response(stream, { status: 200, headers: { 'content-type': 'text/html' } });
+    }) as typeof fetch;
+    const env = platform({});
+    env.p.deps!.fetchImpl = slowFetch;
+    const out = await processSite('slow.test', normalizeInput({ urls: ['slow.test'] }), db, env.p);
+    assert.equal(out.status, 'ok');
+    assert.ok(names(env.charged[0]!).includes('WordPress'));
+});

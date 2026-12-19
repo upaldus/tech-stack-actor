@@ -1,10 +1,10 @@
 import { Actor, log } from 'apify';
 import { loadFingerprints } from './fingerprints.js';
 import { InputError, normalizeInput } from './input.js';
-import { processSite, type Platform } from './process.js';
+import { errorRow, processSite, type Platform } from './process.js';
 import type { Input, SiteStatus } from './types.js';
 
-const CONCURRENCY = 10;
+const CONCURRENCY = 25;
 
 await Actor.init();
 
@@ -64,6 +64,7 @@ async function worker(): Promise<void> {
         } catch (err) {
             log.exception(err as Error, `Failed on "${site}"`);
             counts.error++;
+            await platform.pushFree(errorRow(site, (err as Error).message ?? String(err), db.version)).catch(() => {});
         }
         done++;
         if (done % 25 === 0) await Actor.setStatusMessage(`Checked ${done} of ${input.urls.length} websites`);

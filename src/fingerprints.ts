@@ -251,10 +251,23 @@ export function slugify(name: string): string {
         .replace(/^-|-$/g, '');
 }
 
+/**
+ * Local fixes to upstream fingerprints that give false positives. Keep this list short and
+ * report each one upstream.
+ */
+const OVERRIDES: Record<string, (t: Record<string, unknown>) => void> = {
+    // `apple-domain-verification=` (Apple Pay, Sign in with Apple) also matched; iCloud custom domains use `apple-domain=`.
+    'Apple iCloud Mail': (t) => {
+        const dns = t.dns as Record<string, string[]> | undefined;
+        if (dns?.TXT) dns.TXT = dns.TXT.map((p) => (p === 'apple-domain' ? '^apple-domain=' : p));
+    },
+};
+
 export function compile(raw: Record<string, Record<string, unknown>>, cats: Record<string, { name: string }>, version: string): FingerprintDb {
     invalid = 0;
     const technologies: Fingerprint[] = [];
     for (const [name, t] of Object.entries(raw)) {
+        OVERRIDES[name]?.(t);
         technologies.push({
             name,
             slug: slugify(name),

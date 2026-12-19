@@ -24,6 +24,11 @@ export interface SiteOutcome {
     technologyCount: number;
 }
 
+/** A free row for a site that failed unexpectedly, so every input gets exactly one row. */
+export function errorRow(input: string, message: string, fingerprintsVersion: string): SiteRow {
+    return { ...emptyRow(input, { version: fingerprintsVersion } as FingerprintDb, new Date()), status: 'error', errorMessage: `Unexpected error: ${message}` };
+}
+
 function emptyRow(input: string, db: FingerprintDb, now: Date): SiteRow {
     return {
         input,
@@ -63,8 +68,8 @@ export function summarize(techs: Technology[], mxRecords: string[] = []): { cate
     const categoriesSummary: Record<string, string[]> = {};
     for (const t of techs) for (const c of t.categories) (categoriesSummary[c] ??= []).push(t.name);
     const mx = techs.find((t) => t.evidence?.some((e) => e.type === 'dns' && e.key === 'MX'));
-    const mail = mx ?? techs.find((t) => t.categories.some((c) => /^(Email|Webmail)$/i.test(c)) && t.evidence?.some((e) => e.type === 'dns'));
-    let emailProvider = mail?.name ?? null;
+    // Only MX records say who receives mail; TXT verification records (Apple, Microsoft) do not.
+    let emailProvider = mx?.name ?? null;
     if (!emailProvider) {
         for (const mxHost of mxRecords) {
             const hit = MX_PROVIDERS.find(([re]) => re.test(mxHost.replace(/\.$/, '')));

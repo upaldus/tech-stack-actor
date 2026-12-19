@@ -89,10 +89,16 @@ async function readLimited(res: Response, max: number): Promise<string> {
     const chunks: Uint8Array[] = [];
     let size = 0;
     for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        chunks.push(value);
-        size += value.length;
+        let r: ReadableStreamReadResult<Uint8Array>;
+        try {
+            r = await reader.read();
+        } catch {
+            // Timeout or connection drop while streaming: keep what arrived (enough for most fingerprints).
+            break;
+        }
+        if (r.done) break;
+        chunks.push(r.value);
+        size += r.value.length;
         if (size >= max) {
             await reader.cancel().catch(() => {});
             break;

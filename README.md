@@ -1,8 +1,20 @@
-# Website Tech Stack Detector & Change Monitor
+# Tech Stack Change Monitor
 
-Find out what any website is built with — CMS, ecommerce platform, analytics and ad tags, JavaScript frameworks, CDN, hosting, email provider and more — from **7,000+ open technology fingerprints**. Every match comes with the **evidence** (the header, script, meta tag, DOM element or DNS record that matched).
+Give it a list of websites and run it on a schedule. It tells you **which tools each site added or removed since the last run**: CMS, ecommerce platform, analytics and ad tags, JavaScript frameworks, CDN, hosting, email provider and more.
 
-Turn on **monitor mode** to run it on a schedule and get only what changed: technologies a site **added** or **removed** since the last run.
+- **What you give it:** domains or URLs, such as `stripe.com`.
+- **What you get:** one row per website with its technologies, plus `added` and `removed` lists in monitor mode. Every match shows its **evidence**: the header, script, meta tag, page element or DNS record that matched.
+- **What it costs:** $2 per 1,000 websites checked. Blocked, unreachable and invalid sites are free.
+
+You can also use it once, without monitoring, as a website technology lookup.
+
+## When to choose this Actor
+
+- **You track the same accounts over time** and want to know when one switches tools, not only what it runs today.
+- **You want to check the result yourself.** Evidence is included for every technology, and the [source code](https://github.com/upaldus/tech-stack-actor) and the 7,000+ fingerprints are open.
+- **You want polite crawling.** It follows robots.txt and makes one page request per site.
+
+It does not open a browser. Tools that load only through JavaScript, for example tags inside Google Tag Manager, can be missed. If you need those, choose an Actor that renders pages.
 
 ## What you can use it for
 

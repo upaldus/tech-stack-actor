@@ -1,8 +1,8 @@
 {
     "actorSpecification": 1,
     "name": "tech-stack-actor",
-    "title": "Website Tech Stack Detector & Change Monitor (7,000+ technologies)",
-    "description": "Find out what any website is built with: CMS, ecommerce, analytics, frameworks, CDN, hosting and email provider, from 7,000+ open fingerprints, with evidence for every match. Monitor mode reports technologies added or removed since the last run. Failed sites are free.",
+    "title": "Tech Stack Change Monitor: Tools Websites Added or Removed",
+    "description": "Check a list of websites on a schedule and see which tools each one added or removed: CMS, ecommerce, analytics, CDN, hosting, email provider. Every match shows its evidence. 7,000+ fingerprints, open source code. Blocked and failed sites are free.",
     "version": "0.1",
     "buildTag": "latest",
     "input": "./input_schema.json",

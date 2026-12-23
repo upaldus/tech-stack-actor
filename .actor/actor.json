@@ -1,8 +1,8 @@
 {
     "actorSpecification": 1,
     "name": "tech-stack-actor",
-    "title": "Tech Stack Change Monitor: Tools Websites Added or Removed",
-    "description": "Check a list of websites on a schedule and see which tools each one added or removed: CMS, ecommerce, analytics, CDN, hosting, email provider. Every match shows its evidence. 7,000+ fingerprints, open source code. Blocked and failed sites are free.",
+    "title": "Technographics by Domain: Tech Stack Change Monitor",
+    "description": "Get technographics for a list of domains and see which tools each website added or removed since the last run: CMS, ecommerce, analytics, CDN, hosting, email provider. Every match shows its evidence. Open source code. Blocked and failed sites are free.",
     "version": "0.1",
     "buildTag": "latest",
     "input": "./input_schema.json",

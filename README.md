@@ -1,6 +1,6 @@
-# Tech Stack Change Monitor
+# Technographics by Domain: Tech Stack Change Monitor
 
-Give it a list of websites and run it on a schedule. It tells you **which tools each site added or removed since the last run**: CMS, ecommerce platform, analytics and ad tags, JavaScript frameworks, CDN, hosting, email provider and more.
+Get **technographics** (the tools a website runs) for a list of domains. Run it on a schedule and it tells you **which tools each site added or removed since the last run**: CMS, ecommerce platform, analytics and ad tags, JavaScript frameworks, CDN, hosting, email provider and more.
 
 - **What you give it:** domains or URLs, such as `stripe.com`.
 - **What you get:** one row per website with its technologies, plus `added` and `removed` lists in monitor mode. Every match shows its **evidence**: the header, script, meta tag, page element or DNS record that matched.

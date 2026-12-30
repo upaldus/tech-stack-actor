@@ -267,6 +267,9 @@ test('process: spending limit stops and leaves state unchanged', async () => {
     const out = await processSite('s.test', normalizeInput({ urls: ['s.test'], mode: 'diff' }), db, env.p);
     assert.equal(out.budgetExhausted, true);
     assert.equal(env.states.size, 0);
+    // A site the user did not get is not counted as analysed.
+    assert.equal(out.status, 'skipped');
+    assert.equal((await processSite('s.test', normalizeInput({ urls: ['s.test'] }), db, env.p)).status, 'skipped');
 });
 
 test('process: private address refused', async () => {

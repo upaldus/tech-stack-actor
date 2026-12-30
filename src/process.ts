@@ -151,12 +151,12 @@ export async function processSite(input: string, opts: Input, db: FingerprintDb,
             if (opts.onlyChanged && row.changeType === 'unchanged') emit = false;
         }
         const ok = emit ? await p.pushCharged(row) : await p.chargeOnly();
-        if (!ok) return { status: 'ok', charged: false, budgetExhausted: true, technologyCount: row.technologyCount };
+        if (!ok) return { status: 'skipped', charged: false, budgetExhausted: true, technologyCount: row.technologyCount };
         await p.setState(key, d.next);
         return { status: 'ok', charged: true, budgetExhausted: false, technologyCount: row.technologyCount };
     }
     const ok = await p.pushCharged(row);
-    return { status: 'ok', charged: ok, budgetExhausted: !ok, technologyCount: row.technologyCount };
+    return { status: ok ? 'ok' : 'skipped', charged: ok, budgetExhausted: !ok, technologyCount: row.technologyCount };
 }
 
 function isInCategories(db: FingerprintDb, name: string, cats: string[]): boolean {

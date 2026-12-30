@@ -1,4 +1,4 @@
-# Technographics by Domain: Tech Stack Change Monitor
+# Tech Stack Detector & Change Monitor: Technographics by Domain
 
 Get **technographics** (the tools a website runs) for a list of domains. Run it on a schedule and it tells you **which tools each site added or removed since the last run**: CMS, ecommerce platform, analytics and ad tags, JavaScript frameworks, CDN, hosting, email provider and more.
 

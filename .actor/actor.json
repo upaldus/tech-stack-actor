@@ -1,8 +1,8 @@
 {
     "actorSpecification": 1,
     "name": "tech-stack-actor",
-    "title": "Technographics by Domain: Tech Stack Change Monitor",
-    "description": "Get technographics for a list of domains and see which tools each website added or removed since the last run: CMS, ecommerce, analytics, CDN, hosting, email provider. Every match shows its evidence. Open source code. Blocked and failed sites are free.",
+    "title": "Tech Stack Detector & Change Monitor: Technographics by Domain",
+    "description": "Tech stack detector for a list of domains. See the CMS, ecommerce, analytics, CDN, hosting and email provider of each website, and which tools were added or removed since the last run. Every match shows its evidence. Open source code. Blocked and failed sites are free.",
     "version": "0.1",
     "buildTag": "latest",
     "input": "./input_schema.json",

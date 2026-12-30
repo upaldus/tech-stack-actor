@@ -1,11 +1,13 @@
 import { Actor, log } from 'apify';
 import { loadFingerprints } from './fingerprints.js';
 import { InputError, normalizeInput } from './input.js';
+import { resolveTieredPrices } from './prices.js';
 import { errorRow, processSite, type Platform } from './process.js';
 import type { Input, SiteStatus } from './types.js';
 
 const CONCURRENCY = 25;
 
+resolveTieredPrices(process.env);
 await Actor.init();
 
 let input: Input;
